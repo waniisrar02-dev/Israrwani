@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>🧪 Pharma MCQ Test | 195 Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            min-height: 100vh;
+            padding: 16px 12px 80px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .app-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .app-header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        .app-header p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Stats Card */
+        .stats-card {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .stats-info {
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .shuffle-badge {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            padding: 10px 16px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            color: #cbd5e1;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar-bg {
+            height: 8px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #34d399);
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Question Cards */
+        .question-card {
+            background: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 24px;
+            padding: 20px 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .question-card:hover {
+            border-color: rgba(96, 165, 250, 0.3);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-bottom: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #f1f5f9;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+
+        /* Options */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1.5px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            padding: 12px 16px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .option-item:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .option-item.selected {
+            background: rgba(59, 130, 246, 0.25);
+            border-color: #3b82f6;
+        }
+
+        .option-item input[type="radio"] {
+            display: none;
+        }
+
+        .option-item label {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #e2e8f0;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .radio-custom {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #475569;
+            border-radius: 50%;
+            display: inline-block;
+            position: relative;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .option-item input[type="radio"]:checked + label .radio-custom {
+            border-color: #3b82f6;
+            background: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+        }
+
+        .option-item input[type="radio"]:checked + label .radio-custom::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Submit Button */
+        .submit-section {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 16px 30px;
+            background: linear-gradient(to top, #0f172a 0%, #0f172a 80%, transparent 100%);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: none;
+            border-radius: 60px;
+            padding: 18px 24px;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .refresh-hint {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* Results Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border-radius: 32px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .modal-header {
+            padding: 24px 24px 16px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .modal-header h2 {
+            color: white;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .score-circle {
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.3);
+        }
+
+        .score-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            line-height: 1;
+        }
+
+        .score-total {
+            color: rgba(255,255,255,0.7);
+            font-size: 18px;
+        }
+
+        .result-item {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .result-question {
+            color: #f1f5f9;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .result-answer {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 14px;
+        }
+
+        .correct-text { color: #34d399; }
+        .incorrect-text { color: #f87171; }
+        .not-answered-text { color: #fbbf24; }
+
+        .modal-actions {
+            padding: 20px 24px 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn.primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: rgba(255,255,255,0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Empty state */
+        .loading-text {
+            text-align: center;
+            color: #94a3b8;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="app-header">
+            <h1>🧪 Pharma MCQ</h1>
+            <p>Master Pharmacology • 195 Questions</p>
+        </div>
+
+        <div class="stats-card">
+            <div class="stats-info">
+                <div class="stat-item">
+                    <div class="stat-value" id="totalQuestionsDisplay">195</div>
+                    <div class="stat-label">TOTAL</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="answeredCount">0</div>
+                    <div class="stat-label">ANSWERED</div>
+                </div>
+            </div>
+            <div class="shuffle-badge">
+                <span>🔄</span> SHUFFLED
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Your Progress</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div id="testContainer">
+            <div class="loading-text">Loading questions...</div>
+        </div>
+
+        <div class="submit-section">
+            <button class="submit-btn" id="submitBtn">📤 Submit Test</button>
+            <div class="refresh-hint">🔄 Refresh page = New shuffled test</div>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📊 Your Results</h2>
+            </div>
+            <div class="score-circle">
+                <div class="score-number"><span id="modalScore">0</span>/<span id="modalTotal">195</span></div>
+                <div class="score-total" id="modalPercent">0%</div>
+            </div>
+            <div id="modalDetails"></div>
+            <div class="modal-actions">
+                <button class="modal-btn secondary" id="closeModalBtn">Close</button>
+                <button class="modal-btn primary" id="newTestBtn">🔄 New Test</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // 195 PHARMACOLOGY QUESTIONS - SHUFFLED
+        // ============================================
+        const questionBank = [
+            {question:"Propranolol is a blocker of:",options:["M-cholinoreceptor","Alpha-2 adrenoreceptor","Beta-2 adrenoreceptor","Beta-1 adrenoreceptor","Dopamine receptor","Alpha-1 adrenoreceptor","N-cholinoreceptor","Serotonin receptor","GABA receptor","Histamine receptor"],answer:3},
+            {question:"Call the pharmacological group of heparin:",options:["Thrombolytics","Antiplatelets","NSAIDs","Anticoagulants","Antifibrinolytics","Corticosteroids","Diuretics","Antihypertensives","Lipid lowering drugs","Hemostatics"],answer:3},
+            {question:"Call the pharmacological group of Nitroglycerin:",options:["Antiarrhythmic","Beta blocker","Calcium channel blocker","Antianginal","ACE inhibitor","Diuretic","Anticoagulant","Antihypertensive","Lipid lowering","Cardiac glycoside"],answer:3},
+            {question:"Methyldopa is agonist of:",options:["Beta-1 adrenoreceptor","Dopamine receptor","M-cholinoreceptor","Alpha-2 adrenoreceptor","Alpha-1 adrenoreceptor","Serotonin receptor","Beta-2 adrenoreceptor","GABA receptor","N-cholinoreceptor","Opioid receptor"],answer:3},
+            {question:"Call the pharmacological group of Ondansetron:",options:["H2 blockers","Proton pump inhibitors","Prokinetics","Drugs for vomiting","Antacids","Laxatives","Antidiarrheals","Antispasmodics","Antihistamines","Corticosteroids"],answer:3},
+            {question:"Call the pharmacological group of Lamotrigine:",options:["Antipsychotic","Mood stabilizer","Anxiolytic","Antiepileptic","Antidepressant","Sedative-hypnotic","Antiparkinsonian","Muscle relaxant","CNS stimulant","NMDA antagonist"],answer:3},
+            {question:"Tropicamide is an antagonist of:",options:["Alpha-1 adrenoreceptor","N-cholinoreceptor","Dopamine receptor","M-cholinoreceptor","Beta-1 adrenoreceptor","Serotonin receptor","Alpha-2 adrenoreceptor","GABA receptor","Beta-2 adrenoreceptor","Histamine receptor"],answer:3},
+            {question:"Call the pharmacological group of Exemestane:",options:["SERM","GnRH agonist","Progestin","Aromatase Inhibitor","Antiandrogen","Estrogen","GnRH antagonist","Corticosteroid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of Moxonidine:",options:["Beta blocker","Diuretic","ACE inhibitor","Hypotensive/Antihypertensive","Calcium channel blocker","ARB","Alpha blocker","Vasodilator","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Oxybutynin is an antagonist of:",options:["Alpha-1 adrenoreceptor","N-cholinoreceptor","Dopamine receptor","M-cholinoreceptor","Beta-1 adrenoreceptor","Serotonin receptor","Histamine receptor","GABA receptor","Opioid receptor","Calcium channel"],answer:3},
+            {question:"Call the pharmacological group of ferrous sulphate:",options:["Vitamin supplement","Anticoagulant","Erythropoietin","Antianemic","Electrolyte","Hemostatic","Antiplatelet","Iron chelator","Mineral supplement","Blood product"],answer:3},
+            {question:"Call the pharmacological group of Bisacodyl:",options:["Prokinetic","Antidiarrheal","Antiemetic","Drugs for constipation","Antispasmodic","Proton pump inhibitor","H2 blocker","Antacid","Osmotic laxative","Stool softener"],answer:3},
+            {question:"Nor-epinephrine is an agonist of:",options:["Beta-1 only","Alpha-1 only","Dopamine receptor","Alpha-1,alpha-2,beta-1,beta-3","Alpha-1 and beta-1","Beta-1 and beta-2","Alpha-2 only","Serotonin receptor","M-cholinoreceptor","All adrenoreceptors"],answer:3},
+            {question:"Xylometazoline is agonist of:",options:["Beta-1 adrenoreceptor","Alpha-1 only","M-cholinoreceptor","Alpha-1,alpha-2 adrenoreceptor","Alpha-2 only","Beta-2 adrenoreceptor","Dopamine receptor","Serotonin receptor","Histamine receptor","Imidazoline receptor"],answer:3},
+            {question:"Call the pharmacological group of Fenofibrate:",options:["Antihypertensive","Antianginal","Statin","Lipid lowering drug","Antidiabetic","Anticoagulant","Antiplatelet","Diuretic","Bile acid sequestrant","PCSK9 inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Fludrocortisone:",options:["Glucocorticoid","Aldosterone antagonist","Thyroid hormone","Mineralocorticoid","Sex hormone","Anabolic steroid","ADH analogue","Vitamin D","GnRH analogue","Somatostatin analogue"],answer:3},
+            {question:"Carvidilol is blocker of:",options:["Beta-1 only","Alpha-1 only","Non-selective beta","Beta-1,beta-2 and alpha-1","Beta-1 and beta-2","Alpha-2 selective","Calcium channel","Angiotensin receptor","Potassium channel","Sodium channel"],answer:3},
+            {question:"Call the pharmacological group of caffeine:",options:["Anxiolytics","Sedatives","Nootropics","Psychostimulants","Antidepressants","Antipsychotics","Hypnotics","Mood stabilizers","CNS depressants","Adenosine antagonist"],answer:3},
+            {question:"Call the pharmacological group of Medazepam:",options:["Antidepressants","Sedative-hypnotics","Barbiturates","Tranquilizers","Antipsychotics","Antiepileptics","Muscle relaxants","CNS stimulants","Nootropics","Mood stabilizers"],answer:3},
+            {question:"Call the pharmacological group of Gosereline:",options:["GnRH antagonist","Dopamine agonist","ACTH analogue","Hypophyseal Hormones analogues","Somatostatin analogue","Prolactin inhibitor","Growth hormone","TSH analogue","Oxytocin analogue","Vasopressin analogue"],answer:3},
+            {question:"Tiotropium bromide is an antagonist of:",options:["Beta-2 adrenoreceptors","N-cholinoreceptors","Histamine receptors","M-cholinoreceptors","Alpha-1 adrenoreceptors","Leukotriene receptors","Serotonin receptors","Dopamine receptors","GABA receptors","Opioid receptors"],answer:3},
+            {question:"Call the pharmacological group of Bicalutamide:",options:["Aromatase inhibitor","Estrogen antagonist","SERM","Antiandrogenic drugs","GnRH agonist","GnRH antagonist","5-alpha reductase inhibitor","Progesterone antagonist","Corticosteroid","Anabolic steroid"],answer:3},
+            {question:"Call the pharmacological group of Fenindione:",options:["Antiplatelets","Direct thrombin inhibitor","LMWH","Anticoagulants","Thrombolytics","Antifibrinolytics","Vitamin K antagonist","Factor Xa inhibitor","Heparinoid","Hemostatic"],answer:3},
+            {question:"Call the pharmacological group of Isosorbide dinitrate:",options:["Antihypertensive","Nitrate","Calcium channel blocker","Antianginal","Antiarrhythmic","Diuretic","Vasodilator","Beta blocker","ACE inhibitor","ARB"],answer:3},
+            {question:"Call the pharmacological group of Famotidine:",options:["Proton pump inhibitor","Mucosal protectant","Antacid","Drugs for lowering gastric acidity","H2 receptor antagonist","Prokinetic","Antiemetic","Laxative","Antidiarrheal","Antibiotic"],answer:3},
+            {question:"Call the pharmacological group of Phenytoin:",options:["Antipsychotic","Antiarrhythmic","GABA agonist","Antiepileptic drugs","Antidepressant","Anxiolytic","Sedative-hypnotic","Muscle relaxant","Sodium channel blocker","NMDA antagonist"],answer:3},
+            {question:"Call the pharmacological group of Risperidone:",options:["Antidepressants","Typical antipsychotic","Tranquilizer","Antipsychotics drugs","Anxiolytics","Mood stabilizers","Antiepileptics","Sedative-hypnotics","CNS stimulants","Atypical antipsychotic"],answer:3},
+            {question:"Atropine is an antagonist of:",options:["Alpha-1 adrenoreceptors","N-cholinoreceptors","Dopamine receptors","M-cholinoreceptors","Beta-1 adrenoreceptors","Serotonin receptors","Histamine receptors","GABA receptors","Opioid receptors","NMDA receptors"],answer:3},
+            {question:"Rivastigmine is agonist of:",options:["Dopamine receptor","N-cholinoreceptor","Acetylcholinesterase inhibitor","M-cholinoreceptor","Serotonin receptor","GABA receptor","Glutamate receptor","Butyrylcholinesterase inhibitor","Alpha adrenoreceptor","Beta adrenoreceptor"],answer:3},
+            {question:"Call the pharmacological group of Dipyridamole:",options:["Anticoagulant","Vasodilator","Adenosine reuptake inhibitor","Antiplatelet","Thrombolytic","Antifibrinolytic","Phosphodiesterase inhibitor","Antiarrhythmic","Antianginal","NSAID"],answer:3},
+            {question:"Call the pharmacological group of Ibuprofen:",options:["Opioid analgesic","Acetaminophen","DMARD","NSAID","Corticosteroid","COX-2 inhibitor","Salicylate","Muscle relaxant","Local anesthetic","Antihistamine"],answer:3},
+            {question:"Salmeterol is an agonist of:",options:["Alpha-1 adrenoreceptor","Beta-1 adrenoreceptor","Muscarinic receptor","Beta-2 adrenoreceptor","Alpha-2 adrenoreceptor","M-cholinoreceptor","Dopamine receptor","Histamine receptor","Leukotriene receptor","Glucocorticoid receptor"],answer:3},
+            {question:"Call the pharmacological group of Losartan:",options:["Diuretic","ACE inhibitor","Vasodilator","Hypotensive drugs","Beta blocker","Calcium channel blocker","ARB","Alpha blocker","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Call the pharmacological group of Omeprazole:",options:["H2 blocker","Mucosal protectant","Antibiotic","Drugs for lowering gastric acidity","PPI","Antacid","Prokinetic","Antiemetic","Antispasmodic","Laxative"],answer:3},
+            {question:"Dobutamine is agonist of:",options:["Beta-2 adrenoreceptor","Alpha-1 adrenoreceptor","Dopamine receptor","Beta-1 adrenoreceptor","Alpha-2 adrenoreceptor","M-cholinoreceptor","Serotonin receptor","Histamine receptor","Opioid receptor","All adrenoreceptors"],answer:3},
+            {question:"Call the pharmacological group of Morphine:",options:["NSAID","Local anesthetic","Sedative","Narcotic analgesic","Corticosteroid","Antidepressant","Antiepileptic","Muscle relaxant","Antipyretic","Anti-inflammatory"],answer:3},
+            {question:"Atenolol is a blocker of:",options:["Beta-2 adrenoreceptor","Alpha-1 adrenoreceptor","M-cholinoreceptor","Beta-1 adrenoreceptor","Alpha-2 adrenoreceptor","Dopamine receptor","Serotonin receptor","Calcium channel","Potassium channel","Sodium channel"],answer:3},
+            {question:"Call the pharmacological group of Thiamazole:",options:["Thyroid hormone","Corticosteroid","Hypoglycemic","Antithyroid drugs","Iodine supplement","Beta blocker","Calcium channel blocker","Vitamin D","Bisphosphonate","Somatostatin"],answer:3},
+            {question:"Call the pharmacological group of acetylsalicylic acid:",options:["Anticoagulant","COX-2 inhibitor","Vitamin K antagonist","Antiplatelet","Thrombolytic","NSAID","Opioid","Corticosteroid","P2Y12 inhibitor","GP IIb/IIIa inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Meloxicam:",options:["Opioid","Salicylate","DMARD","NSAID","Corticosteroid","COX-2 inhibitor","Acetaminophen","Local anesthetic","Muscle relaxant","Antihistamine"],answer:3},
+            {question:"Call the pharmacological group of warfarin:",options:["Antiplatelets","Direct thrombin inhibitor","Heparin","Anticoagulants","Thrombolytics","Vitamin K antagonist","Factor Xa inhibitor","LMWH","Hemostatic","NSAID"],answer:3},
+            {question:"Call the pharmacological group of Ivabradine:",options:["Beta blocker","Nitrate","ACE inhibitor","Antianginal","Calcium channel blocker","Antiarrhythmic","Antihypertensive","Diuretic","ARB","Cardiac glycoside"],answer:3},
+            {question:"Call the pharmacological group of clopidogrel:",options:["Anticoagulant","NSAID","GP IIb/IIIa inhibitor","Antiplatelet","Thrombolytic","COX inhibitor","P2Y12 inhibitor","Vitamin K antagonist","Direct thrombin inhibitor","Factor Xa inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Bisoprolol:",options:["Calcium channel blocker","ACE inhibitor","Alpha blocker","Hypotensive drugs","Diuretic","Beta blocker","ARB","Vasodilator","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Call the pharmacological group of Zopiclone:",options:["Benzodiazepine","Antidepressant","Barbiturate","Tranquilizer","Antipsychotic","Antihistamine","Melatonin agonist","Orexin antagonist","Sedative","Anxiolytic"],answer:3},
+            {question:"Call the pharmacological group of Heparin:",options:["Antiplatelets","Thrombolytics","Vitamin K antagonist","Anticoagulants","Antifibrinolytics","NSAIDs","Corticosteroids","Diuretics","LMWH","Hemostatics"],answer:3},
+            {question:"Call the pharmacological group of Levodopa:",options:["Dopamine agonist","MAO-B inhibitor","Anticholinergic","Antiparkinsonian drugs","COMT inhibitor","Amantadine","Antipsychotic","Antidepressant","Anxiolytic","Sedative"],answer:3},
+            {question:"Call the pharmacological group of Haloperidol:",options:["Antidepressants","Atypical antipsychotic","Tranquilizer","Antipsychotic drugs","Anxiolytics","Mood stabilizers","Typical antipsychotic","Antiepileptic","Sedative","CNS stimulant"],answer:3},
+            {question:"Call the pharmacological group of Acenocoumarol:",options:["Antiplatelets","Direct thrombin inhibitor","LMWH","Anticoagulants","Thrombolytics","Vitamin K antagonist","Factor Xa inhibitor","Heparin","Hemostatic","NSAID"],answer:3},
+            {question:"Call the pharmacological group of Trifluoperazine:",options:["Antidepressant","Atypical antipsychotic","Tranquilizer","Antipsychotic drugs","Anxiolytic","Mood stabilizer","Typical antipsychotic","Antiemetic","Sedative","Antiparkinsonian"],answer:3},
+            {question:"Call the pharmacological group of Pramipexole:",options:["Levodopa","MAO-B inhibitor","Anticholinergic","Antiparkinsonian drugs","Dopamine agonist","COMT inhibitor","Amantadine","Antipsychotic","Antidepressant","Sedative"],answer:3},
+            {question:"Prazosin is a blocker of:",options:["Alpha-2 adrenoreceptors","Beta-1 adrenoreceptors","Calcium channels","Alpha-1 adrenoreceptors","Beta-2 adrenoreceptors","M-cholinoreceptors","Dopamine receptors","Serotonin receptors","Angiotensin receptors","Potassium channels"],answer:3},
+            {question:"Nebivolol is blocker of:",options:["Beta-2 adrenoreceptor","Alpha-1 adrenoreceptor","Calcium channel","Beta-1 adrenoreceptor","Alpha-2 adrenoreceptor","M-cholinoreceptor","Nitric oxide","Serotonin receptor","Dopamine receptor","Histamine receptor"],answer:3},
+            {question:"Phenylephrine is agonist of:",options:["Alpha-2 adrenoreceptor","Beta-1 adrenoreceptor","M-cholinoreceptor","Alpha-1 adrenoreceptor","Beta-2 adrenoreceptor","Dopamine receptor","Serotonin receptor","Histamine receptor","GABA receptor","Opioid receptor"],answer:3},
+            {question:"Call the pharmacological group of Indapamide:",options:["Loop diuretic","Potassium-sparing diuretic","ACE inhibitor","Diuretics","Thiazide diuretic","Osmotic diuretic","Carbonic anhydrase inhibitor","ARB","Beta blocker","Aldosterone antagonist"],answer:3},
+            {question:"Call the pharmacological group of Rosuvastatin:",options:["Fibrate","Cholesterol absorption inhibitor","Niacin","Lipid lowering drugs","Bile acid sequestrant","PCSK9 inhibitor","Omega-3","Antihypertensive","Antidiabetic","Antianginal"],answer:3},
+            {question:"Cysteine is agonist of:",options:["N-cholinoreceptors","Alpha adrenoreceptors","Dopamine receptors","M-cholinoreceptors","Beta adrenoreceptors","Serotonin receptors","GABA receptors","Opioid receptors","Histamine receptors","NMDA receptors"],answer:3},
+            {question:"Varenicline is agonist of:",options:["M-cholinoreceptors","Alpha adrenoreceptors","Dopamine receptors","Nn-cholinoreceptors","Beta adrenoreceptors","Serotonin receptors","GABA receptors","Opioid receptors","NMDA receptors","Histamine receptors"],answer:3},
+            {question:"Call the pharmacological group of Diclofenac:",options:["Opioid","COX-2 inhibitor","Salicylate","NSAID","Corticosteroid","Acetaminophen","Local anesthetic","Muscle relaxant","Antihistamine","DMARD"],answer:3},
+            {question:"Call the pharmacological group of Lidocaine:",options:["General anesthetic","Opioid","Antiarrhythmic","Local anesthetics","NSAID","Antiepileptic","Sodium channel blocker","Calcium channel blocker","Beta blocker","Corticosteroid"],answer:3},
+            {question:"Call the pharmacological group of Isosorbide mononitrate:",options:["Antihypertensive","Nitrate","Calcium channel blocker","Antianginal","Antiarrhythmic","Diuretic","Vasodilator","Beta blocker","ACE inhibitor","ARB"],answer:3},
+            {question:"Phentolamine is blocker of:",options:["Alpha-1 only","Beta-1 adrenoreceptor","Non-selective alpha","Alpha-1,alpha-2 adrenoreceptors","Alpha-2 only","Beta-2 adrenoreceptor","M-cholinoreceptor","Dopamine receptor","Serotonin receptor","Histamine receptor"],answer:3},
+            {question:"Call the pharmacological group of Vildagliptin:",options:["SGLT2 inhibitor","Sulfonylurea","Biguanide","Hypoglycemic drugs","GLP-1 agonist","DPP-4 inhibitor","Thiazolidinedione","Alpha-glucosidase inhibitor","Insulin","Meglitinide"],answer:3},
+            {question:"Call the pharmacological group of chlorpromazine:",options:["Antidepressant","Atypical antipsychotic","Antiemetic","Antipsychotic drugs","Anxiolytic","Typical antipsychotic","Antihistamine","Sedative","Antiparkinsonian","Mood stabilizer"],answer:3},
+            {question:"Dopamine is agonist of:",options:["Beta-1 only","Dopamine only","All adrenoreceptors","Alpha-1,beta-1 adrenoreceptor","Alpha-1 only","Dopamine and beta","Dopamine and alpha","Beta-1 and beta-2","Alpha-1 and alpha-2","Non-selective"],answer:3},
+            {question:"Call the pharmacological group of mifepristone:",options:["Progestin","Estrogen antagonist","GnRH agonist","Antiprogestogens/Antiglucocorticoid","Aromatase inhibitor","Antiandrogen","SERM","Corticosteroid","Mineralocorticoid","GnRH antagonist"],answer:3},
+            {question:"Call the pharmacological group of Nitrazepam:",options:["Antidepressant","Antipsychotic","Barbiturate","Tranquilizer","Sedative-hypnotic","Anxiolytic","Antiepileptic","Muscle relaxant","CNS stimulant","Mood stabilizer"],answer:3},
+            {question:"Galantamine is agonist of:",options:["M-Cholinoreceptors","Alpha adrenoreceptors","Dopamine receptors","Nn-Cholinoreceptors","Beta adrenoreceptors","Serotonin receptors","GABA receptors","Opioid receptors","NMDA receptors","Histamine receptors"],answer:3},
+            {question:"Call the pharmacological group of Levothyroxine:",options:["Anticoagulant","Corticosteroid","Hypoglycemic","Antithyroid drugs","Thyroid hormone","Iodine supplement","Beta blocker","Calcium channel blocker","Vitamin D","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of acetazolamide:",options:["Loop diuretic","Thiazide diuretic","Aldosterone antagonist","Diuretics","Potassium-sparing diuretic","Osmotic diuretic","Carbonic anhydrase inhibitor","ACE inhibitor","ARB","Beta blocker"],answer:3},
+            {question:"Terazosin is a blocker of:",options:["Alpha-2 adrenoreceptor","Beta-1 adrenoreceptor","Calcium channel","Alpha-1 adrenoreceptor","Beta-2 adrenoreceptor","M-cholinoreceptor","Dopamine receptor","Serotonin receptor","Angiotensin receptor","Potassium channel"],answer:3},
+            {question:"Call the pharmacological group of atorvastatin:",options:["Fibrate","Cholesterol absorption inhibitor","Niacin","Lipid-lowering drugs","Bile acid sequestrant","PCSK9 inhibitor","Omega-3","Antihypertensive","Antidiabetic","Antianginal"],answer:3},
+            {question:"Call the pharmacological group of anastrozole:",options:["SERM","GnRH agonist","Progestin","Aromatase inhibitor","Antiandrogen","Estrogen","GnRH antagonist","Corticosteroid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of gabapentin:",options:["Antipsychotic","Antidepressant","Calcium channel modulator","Antiepileptic drugs","Anxiolytic","Neuropathic pain agent","GABA analogue","Sedative","Muscle relaxant","Mood stabilizer"],answer:3},
+            {question:"Call the pharmacological group of digoxin:",options:["Antiarrhythmic","Beta blocker","ACE inhibitor","Cardiac glycosides","Calcium channel blocker","Diuretic","Vasodilator","Antianginal","Antihypertensive","Inotrope"],answer:3},
+            {question:"Call the pharmacological group of methyldopa:",options:["Diuretic","ACE inhibitor","Alpha-2 agonist","Hypotensive drugs","Beta blocker","Calcium channel blocker","ARB","Alpha blocker","Vasodilator","Cardiac glycoside"],answer:3},
+            {question:"Isoprenaline agonist of:",options:["Beta-1 only","Alpha-1 adrenoreceptor","All adrenoreceptors","Beta-1,beta-2,beta-3 adrenoreceptor","Beta-2 only","Alpha-2 adrenoreceptor","M-cholinoreceptor","Dopamine receptor","Serotonin receptor","Histamine receptor"],answer:3},
+            {question:"Call the pharmacological group of beclomethasone:",options:["Beta-2 agonist","Leukotriene antagonist","Mast cell stabilizer","Drugs for bronchospasm","Anticholinergic","Corticosteroid","Theophylline","Antihistamine","Mucolytic","Magnesium"],answer:3},
+            {question:"Call the pharmacological group of ticagrelor:",options:["Anticoagulant","NSAID","GP IIb/IIIa inhibitor","Antiplatelet","Thrombolytic","COX inhibitor","P2Y12 inhibitor","Vitamin K antagonist","Direct thrombin inhibitor","Factor Xa inhibitor"],answer:3},
+            {question:"Call the pharmacological group of ferrous hydroxide polymaltose:",options:["Vitamin supplement","Anticoagulant","Erythropoietin","Antianemic","Electrolyte","Hemostatic","Antiplatelet","Iron chelator","Mineral supplement","Blood product"],answer:3},
+            {question:"Call the pharmacological group of acarbose:",options:["SGLT2 inhibitor","Sulfonylurea","Biguanide","Hypoglycemic drugs","GLP-1 agonist","DPP-4 inhibitor","Thiazolidinedione","Alpha-glucosidase inhibitor","Insulin","Meglitinide"],answer:3},
+            {question:"Bisoprolol is a blocker of:",options:["Beta-1 only","Alpha-1 adrenoreceptor","Calcium channel","Beta-1,beta-2 adrenoreceptor","Beta-2 only","Alpha-2 adrenoreceptor","M-cholinoreceptor","Potassium channel","Sodium channel","Dopamine receptor"],answer:3},
+            {question:"Call the pharmacological group of Rivaroxaban:",options:["Antiplatelet","Vitamin K antagonist","Heparin","Anticoagulant","Thrombolytic","Direct thrombin inhibitor","Factor Xa inhibitor","LMWH","Hemostatic","NSAID"],answer:3},
+            {question:"Hexamethonium is an antagonist of:",options:["M-cholinoreceptor","Alpha adrenoreceptor","Nm-cholinoreceptor","Nn-cholinoreceptor","Beta adrenoreceptor","Dopamine receptor","Serotonin receptor","GABA receptor","Opioid receptor","Histamine receptor"],answer:3},
+            {question:"Call the pharmacological group of furosemide:",options:["Thiazide diuretic","Potassium-sparing diuretic","Aldosterone antagonist","Diuretics","Loop diuretic","Osmotic diuretic","Carbonic anhydrase inhibitor","ACE inhibitor","ARB","Beta blocker"],answer:3},
+            {question:"Call the pharmacological group of enalapril:",options:["Diuretic","ARB","Alpha blocker","Hypotensive drugs","Beta blocker","Calcium channel blocker","ACE inhibitor","Vasodilator","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Call the pharmacological group of Prednisone:",options:["Mineralocorticoid","NSAID","Antihistamine","Glucocorticoids","Sex hormone","Anabolic steroid","Aldosterone antagonist","Thyroid hormone","Vitamin D","GnRH analogue"],answer:3},
+            {question:"Call the pharmacological group of clozapine:",options:["Antidepressant","Typical antipsychotic","Tranquilizer","Antipsychotic drugs","Anxiolytic","Mood stabilizer","Atypical antipsychotic","Antiepileptic","Sedative","CNS stimulant"],answer:3},
+            {question:"Call the pharmacological group of fenofibrate:",options:["Antihypertensive","Antianginal","Statin","Lipid-lowering drugs","Antidiabetic","Anticoagulant","Antiplatelet","Diuretic","Bile acid sequestrant","PCSK9 inhibitor"],answer:3},
+            {question:"Call the pharmacological group of flutamide:",options:["Aromatase inhibitor","Estrogen antagonist","SERM","Antiandrogenic drugs","GnRH agonist","GnRH antagonist","5-alpha reductase inhibitor","Progesterone antagonist","Corticosteroid","Anabolic steroid"],answer:3},
+            {question:"Call the pharmacological group of Trihexyphenidyl:",options:["Levodopa","Dopamine agonist","COMT inhibitor","Antiparkinsonian drugs","MAO-B inhibitor","Anticholinergic","Amantadine","Antipsychotic","Antidepressant","Sedative"],answer:3},
+            {question:"Call the pharmacological group of ethosuximide:",options:["Antipsychotic","Antidepressant","Calcium channel blocker","Antiepileptic drugs","Anxiolytic","Sedative-hypnotic","Absence seizure agent","Sodium channel blocker","GABA agonist","NMDA antagonist"],answer:3},
+            {question:"Call the pharmacological group of butorphanol:",options:["NSAID","Full opioid agonist","Local anesthetic","Narcotic analgesic","Corticosteroid","Mixed agonist-antagonist","Partial agonist","Antidepressant","Sedative","Antipyretic"],answer:3},
+            {question:"Call the pharmacological group of macrogol:",options:["Stimulant laxative","Bulk-forming laxative","Stool softener","Drugs for constipation","Antidiarrheal","Prokinetic","Antispasmodic","Osmotic laxative","Antiemetic","PPI"],answer:3},
+            {question:"Call the pharmacological group of bromhexine:",options:["Antihistamine","Corticosteroid","Bronchodilator","Drugs for cough treatment","Mucolytic","Antibiotic","Beta-2 agonist","Anticholinergic","Leukotriene antagonist","Expectorant"],answer:3},
+            {question:"Call the pharmacological group of Gliclazide:",options:["DPP-4 inhibitor","Biguanide","Alpha-glucosidase inhibitor","Hypoglycemic drugs","SGLT2 inhibitor","GLP-1 agonist","Sulfonylurea","Thiazolidinedione","Insulin","Meglitinide"],answer:3},
+            {question:"Nicotine is agonist of:",options:["M-cholinoreceptor","Alpha adrenoreceptor","Dopamine receptor","Nn-cholinoreceptor","Beta adrenoreceptor","Serotonin receptor","GABA receptor","Opioid receptor","NMDA receptor","Histamine receptor"],answer:3},
+            {question:"Call the pharmacological group of Fentanyl:",options:["NSAID","Partial opioid agonist","Local anesthetic","Narcotic analgesic","Corticosteroid","Mixed agonist-antagonist","Full opioid agonist","Antidepressant","Sedative","Antipyretic"],answer:3},
+            {question:"Call the pharmacological group of dabigatran:",options:["Antiplatelets","Vitamin K antagonist","Factor Xa inhibitor","Anticoagulants","Thrombolytics","Direct thrombin inhibitor","Heparin","LMWH","Hemostatic","NSAID"],answer:3},
+            {question:"Call the pharmacological group of apixaban:",options:["Antiplatelets","Vitamin K antagonist","Direct thrombin inhibitor","Anticoagulants","Thrombolytics","Factor Xa inhibitor","Heparin","LMWH","Hemostatic","NSAID"],answer:3},
+            {question:"Call the pharmacological group of nalbuphine:",options:["NSAID","Full opioid agonist","Local anesthetic","Narcotic analgesic","Corticosteroid","Mixed agonist-antagonist","Partial agonist","Antidepressant","Sedative","Antipyretic"],answer:3},
+            {question:"Call the pharmacological group of Ipratropium bromide:",options:["Beta-2 agonist","Corticosteroid","Leukotriene antagonist","Drugs for bronchospasm","Mast cell stabilizer","Theophylline","Anticholinergic","Antihistamine","Mucolytic","Magnesium"],answer:3},
+            {question:"Call the pharmacological group of ethinyl estradiol:",options:["Progestin","Antiandrogen","Aromatase inhibitor","Estrogens drug","SERM","GnRH agonist","Corticosteroid","Mineralocorticoid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of metoclopramide:",options:["5-HT3 antagonist","Antihistamine","NK1 antagonist","Drugs for vomiting treatment","Prokinetic","Dopamine antagonist","Anticholinergic","Corticosteroid","Benzodiazepine","PPI"],answer:3},
+            {question:"Timolol is a blocker of:",options:["Beta-1 only","Alpha-1 adrenoreceptor","M-cholinoreceptor","Beta-1 and beta-2 adrenoreceptor","Beta-2 only","Alpha-2 adrenoreceptor","Calcium channel","Angiotensin receptor","Dopamine receptor","Serotonin receptor"],answer:3},
+            {question:"Call the pharmacological group of fluoxetine:",options:["TCA","MAOI","SNRI","Antidepressants","Antipsychotic","Anxiolytic","SSRI","Mood stabilizer","Stimulant","Opioid"],answer:3},
+            {question:"Call the pharmacological group of metoprolol:",options:["Calcium channel blocker","ACE inhibitor","Alpha blocker","Hypotensive,antiarrhythmic,antianginal","Diuretic","ARB","Beta blocker","Vasodilator","Cardiac glycoside","Nitrate"],answer:3},
+            {question:"Call the pharmacological group of fluticasone:",options:["Beta-2 agonist","Leukotriene antagonist","Mast cell stabilizer","Drugs for bronchospasm","Anticholinergic","Corticosteroid","Theophylline","Antihistamine","Mucolytic","Magnesium"],answer:3},
+            {question:"Call the pharmacological group of Tramadol:",options:["NSAID","Strong opioid","Local anesthetic","Narcotic analgesic","Corticosteroid","Weak opioid+SNRI","Partial agonist","Antidepressant","Sedative","Antipyretic"],answer:3},
+            {question:"Call the pharmacological group of Midazolam:",options:["Decrease GABA","Increase dopamine","Opioid agonist","Increase GABA transmission","Decrease dopamine","Increase serotonin","Decrease serotonin","Increase glutamate","Anticholinergic","Barbiturate"],answer:3},
+            {question:"Call the pharmacological group of Metoclopramide:",options:["5-HT3 antagonist","Antihistamine","NK1 antagonist","Dopamine receptor antagonist","Prokinetic","Anticholinergic","Corticosteroid","Benzodiazepine","PPI","H2 blocker"],answer:3},
+            {question:"Call the pharmacological group of Letrozole:",options:["SERM","GnRH agonist","Progestin","Aromatase inhibitor/antiestrogen","Antiandrogen","Estrogen","GnRH antagonist","Corticosteroid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of Phenobarbital:",options:["Benzodiazepine","Antipsychotic","Z-drug","Hypnotics","Antidepressant","Anxiolytic","Barbiturate","Antiepileptic","Mood stabilizer","Sedative"],answer:3},
+            {question:"Tamsulosin is blocker of:",options:["Alpha-2 blockers","Beta blockers","M-cholinergic blockers","Alpha-1 blockers(selective)","Calcium channel blockers","Dopamine blockers","Serotonin blockers","Histamine blockers","Angiotensin blockers","Potassium channel blockers"],answer:3},
+            {question:"Varenicline agonist of:",options:["M-cholinoreceptors","Alpha adrenoreceptors","Dopamine receptors","Alpha-4 beta-2 nicotinic","Beta adrenoreceptors","Serotonin receptors","GABA receptors","Opioid receptors","NMDA receptors","Histamine receptors"],answer:3},
+            {question:"Ephedrine agonist of:",options:["Alpha only","Beta only","Dopamine only","Alpha & beta adrenergic","Serotonin only","M-cholinergic","N-cholinergic","Histamine","GABA","Opioid"],answer:3},
+            {question:"Call the pharmacological group of sertraline:",options:["TCA","SNRI","MAOI","SSRI-Antianxiety","Antipsychotic","Anxiolytic","Mood stabilizer","Stimulant","Opioid","NSAID"],answer:3},
+            {question:"Call the pharmacological group of Fenoterol:",options:["Alpha agonist","Anticholinergic","Corticosteroid","Beta-2 agonist-Bronchodilator","Beta-1 agonist","Leukotriene antagonist","Mast cell stabilizer","Theophylline","Antihistamine","Mucolytic"],answer:3},
+            {question:"Call the pharmacological group of Exenatide:",options:["DPP-4 inhibitor","SGLT2 inhibitor","Sulfonylurea","GLP-1 agonist-Incretin mimetic","Biguanide","Thiazolidinedione","Alpha-glucosidase inhibitor","Insulin","Meglitinide","Amylin analogue"],answer:3},
+            {question:"Call the pharmacological group of Phenobarbital:",options:["Benzodiazepine","Antipsychotic","Z-drug","Hypnotics/Anticonvulsants/Barbiturate","Antidepressant","Anxiolytic","Antiepileptic","Mood stabilizer","Sedative","CNS stimulant"],answer:3},
+            {question:"Call the pharmacological group of Dapagliflozin:",options:["DPP-4 inhibitor","GLP-1 agonist","Sulfonylurea","SGLT-2 inhibitor-Diuretic","Biguanide","Thiazolidinedione","Alpha-glucosidase inhibitor","Insulin","Meglitinide","Amylin analogue"],answer:3},
+            {question:"Call the pharmacological group of Cholecalciferol:",options:["Vitamin D2","Calcium supplement","Bisphosphonate","Vitamin D3 analogues","Vitamin A","Vitamin E","Vitamin K","Calcitonin","PTH","Corticosteroid"],answer:3},
+            {question:"Call the pharmacological group of Amantadine:",options:["Dopamine agonist","MAO-B inhibitor","COMT inhibitor","Antiparkinsonian/NMDA antagonist","Levodopa","Anticholinergic","Antipsychotic","Antidepressant","Antiviral","Sedative"],answer:3},
+            {question:"Clonidine agonist of:",options:["Alpha-1 agonist","Beta-1 agonist","Imidazoline agonist","Alpha-2 agonist/hypotensive","Beta-2 agonist","Dopamine agonist","Serotonin agonist","GABA agonist","Opioid agonist","M-cholinergic agonist"],answer:3},
+            {question:"Call the pharmacological group of Oxycodone:",options:["NSAID","Partial opioid agonist","Local anesthetic","Opioid analgesic(mu-agonist)","Corticosteroid","Mixed agonist-antagonist","Weak opioid","Antidepressant","Sedative","Antipyretic"],answer:3},
+            {question:"Call the pharmacological group of Doxazosin:",options:["Beta blocker","Calcium channel blocker","ACE inhibitor","Hypotensive,alpha-1 blocker","ARB","Diuretic","Alpha-2 blocker","Vasodilator","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Call the pharmacological group of Pancreatin:",options:["Antidiabetic","Antacid","Prokinetic","Digestive enzyme","PPI","H2 blocker","Laxative","Antidiarrheal","Probiotic","Antiemetic"],answer:3},
+            {question:"Call the pharmacological group of Desmopressin:",options:["Oxytocin","GnRH analogue","Corticosteroid","ADH analogue,coagulant","Thyroid hormone","Growth hormone","Prolactin inhibitor","Somatostatin","ACTH","Vasopressin antagonist"],answer:3},
+            {question:"Call the pharmacological group of Atracurium besilate:",options:["Depolarizing blocker","M-cholinergic blocker","Nn-cholinergic blocker","Nm-cholinoreceptor antagonist","Alpha blocker","Beta blocker","GABA agonist","Opioid antagonist","Anticholinesterase","Calcium channel blocker"],answer:3},
+            {question:"Call the pharmacological group of Valproic acid:",options:["Antipsychotic","Antidepressant","Sedative","Antiepilepsy","Anxiolytic","Mood stabilizer","Muscle relaxant","CNS stimulant","NMDA antagonist","GABA transaminase inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Omalizumab:",options:["Corticosteroid","Antihistamine","Leukotriene antagonist","Bronchospasm/Anti-IgE monoclonal","Beta-2 agonist","Mast cell stabilizer","Theophylline","Mucolytic","Anticholinergic","Immunosuppressant"],answer:3},
+            {question:"Call the pharmacological group of Alendronic acid:",options:["Calcium supplement","Vitamin D","Calcitonin","Osteoporosis","PTH","SERM","Corticosteroid","Bisphosphonate","RANKL inhibitor","Estrogen"],answer:3},
+            {question:"Call the pharmacological group of Imipramine:",options:["SSRI","MAOI","SNRI","Antidepressants(TCA)","Antipsychotic","Anxiolytic","Mood stabilizer","Sedative","Stimulant","Antiepileptic"],answer:3},
+            {question:"Call the pharmacological group of Alprazolam:",options:["Barbiturate","Antidepressant","Z-drug","Antianxiety,tranquilizer/Benzodiazepine","Antipsychotic","Sedative-hypnotic","Mood stabilizer","Stimulant","Opioid","Antihistamine"],answer:3},
+            {question:"Call the pharmacological group of Pancuronium:",options:["Depolarizing blocker","M-cholinergic blocker","GABA agonist","Nm-cholinoreceptor-Non-depolarizing blocker","Alpha blocker","Beta blocker","Nn-cholinergic blocker","Opioid antagonist","Anticholinesterase","Calcium channel blocker"],answer:3},
+            {question:"Call the pharmacological group of Spironolactone:",options:["Loop diuretic","Thiazide diuretic","Osmotic diuretic","Potassium-sparing diuretic,Aldosterone antagonist","Carbonic anhydrase inhibitor","ACE inhibitor","ARB","Beta blocker","Calcium channel blocker","SGLT2 inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Estrone:",options:["Progestin","Antiandrogen","Aromatase inhibitor","Estrogen","SERM","GnRH agonist","Corticosteroid","Mineralocorticoid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of Estradiol:",options:["Progestin","Antiandrogen","Aromatase inhibitor","Estrogen","SERM","GnRH agonist","Corticosteroid","Mineralocorticoid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of Paracetamol:",options:["Opioid","Corticosteroid","Salicylate","Analgesic-antipyretic/NSAID","COX-2 inhibitor","Local anesthetic","Muscle relaxant","Antihistamine","DMARD","Antidepressant"],answer:3},
+            {question:"Call the pharmacological group of Hydrochlorothiazide:",options:["Loop diuretic","Potassium-sparing diuretic","Aldosterone antagonist","Thiazide diuretic","Osmotic diuretic","Carbonic anhydrase inhibitor","ACE inhibitor","ARB","Beta blocker","SGLT2 inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Epoetin:",options:["Iron supplement","Vitamin B12","Folic acid","Erythropoiesis stimulating agent(ESA)","Anticoagulant","Hemostatic","Antiplatelet","Blood product","Growth factor","Corticosteroid"],answer:3},
+            {question:"Call the pharmacological group of Prasugrel:",options:["Anticoagulant","NSAID","GP IIb/IIIa inhibitor","Antiplatelet","Thrombolytic","COX inhibitor","P2Y12 inhibitor","Vitamin K antagonist","Direct thrombin inhibitor","Factor Xa inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Acetaminophen:",options:["Opioid","Corticosteroid","Salicylate","Analgesic-antipyretic/NSAID","COX-2 inhibitor","Local anesthetic","Muscle relaxant","Antihistamine","DMARD","Antidepressant"],answer:3},
+            {question:"Call the pharmacological group of Amlodipine:",options:["Beta blocker","ACE inhibitor","Nitrate","CCB,hypotensive,antianginal","ARB","Diuretic","Alpha blocker","Vasodilator","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Call the pharmacological group of Procaine:",options:["General anesthetic","Opioid","Antiarrhythmic","Local anesthetic","NSAID","Antiepileptic","Sodium channel blocker","Calcium channel blocker","Beta blocker","Corticosteroid"],answer:3},
+            {question:"Call the pharmacological group of Docosahexaenoic acid:",options:["Statin","Fibrate","Bile acid sequestrant","Lipid lowering agent(Omega-3)","Cholesterol absorption inhibitor","PCSK9 inhibitor","Niacin","Antihypertensive","Antidiabetic","Antianginal"],answer:3},
+            {question:"Call the pharmacological group of Suxamethonium bromide:",options:["Non-depolarizing blocker","M-cholinergic blocker","GABA agonist","Depolarizing skeletal muscle relaxant","Alpha blocker","Beta blocker","Nn-cholinergic blocker","Opioid antagonist","Anticholinesterase","Calcium channel blocker"],answer:3},
+            {question:"Call the pharmacological group of Formoterol:",options:["Alpha agonist","Anticholinergic","Corticosteroid","Beta-2 agonist,bronchospasm","Beta-1 agonist","Leukotriene antagonist","Mast cell stabilizer","Theophylline","Antihistamine","Mucolytic"],answer:3},
+            {question:"Call the pharmacological group of Propafenone:",options:["Beta blocker","Calcium channel blocker","Class III","Antiarrhythmic","Class II","Class IV","Digoxin","Adenosine","Lidocaine","Amiodarone"],answer:3},
+            {question:"Call the pharmacological group of Metformin:",options:["Sulfonylurea","DPP-4 inhibitor","SGLT2 inhibitor","Hypoglycemic(Biguanide)","GLP-1 agonist","Thiazolidinedione","Alpha-glucosidase inhibitor","Insulin","Meglitinide","Amylin analogue"],answer:3},
+            {question:"Call the pharmacological group of Neostigmine:",options:["N-cholinergic agonist","Alpha agonist","Direct cholinergic","M-cholinoreceptor(anticholinesterase)","Beta agonist","Dopamine agonist","Serotonin agonist","GABA agonist","Opioid agonist","Anticholinergic"],answer:3},
+            {question:"Call the pharmacological group of Enoxaparin:",options:["Antiplatelet","Vitamin K antagonist","Direct thrombin inhibitor","Anticoagulant(LMWH)","Thrombolytic","Factor Xa inhibitor(oral)","Unfractionated heparin","Hemostatic","NSAID","P2Y12 inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Acetylcysteine:",options:["Antihistamine","Corticosteroid","Bronchodilator","Cough(Mucolytic)","Antibiotic","Beta-2 agonist","Anticholinergic","Leukotriene antagonist","Expectorant","Antidote(Paracetamol)"],answer:3},
+            {question:"Call the pharmacological group of Diltiazem:",options:["Beta blocker","Class I antiarrhythmic","Nitrate","CCB,antiarrhythmic,antianginal","ACE inhibitor","Diuretic","Alpha blocker","Cardiac glycoside","Class III antiarrhythmic","Potassium channel blocker"],answer:3},
+            {question:"Call the pharmacological group of Hydroxocobalamin:",options:["Iron supplement","Folic acid","Vitamin C","Antianemic(Vitamin B12)","Erythropoietin","Anticoagulant","Hemostatic","Antiplatelet","Blood product","Corticosteroid"],answer:3},
+            {question:"Call the pharmacological group of Solifenacin:",options:["N-cholinergic antagonist","Alpha blocker","Beta blocker","M-cholinoreceptor antagonist(anticholinergic)","Calcium channel blocker","GABA agonist","Opioid antagonist","Anticholinesterase","Direct cholinergic","Dopamine antagonist"],answer:3},
+            {question:"Call the pharmacological group of Labetalol:",options:["Beta-1 blocker","Alpha-1 blocker","Non-selective beta","Alpha-1,beta-1&2 blocker","Beta-2 blocker","Alpha-2 blocker","Calcium channel blocker","Angiotensin receptor blocker","Potassium channel blocker","M-cholinergic blocker"],answer:3},
+            {question:"Call the pharmacological group of Ketoprofen:",options:["Opioid","COX-2 inhibitor","Salicylate","NSAID","Corticosteroid","Acetaminophen","Local anesthetic","Muscle relaxant","Antihistamine","DMARD"],answer:3},
+            {question:"Call the pharmacological group of Parecoxib:",options:["Non-selective NSAID","Opioid","Salicylate","NSAID(Selective COX-2)","Corticosteroid","Acetaminophen","Local anesthetic","Muscle relaxant","Antihistamine","DMARD"],answer:3},
+            {question:"Call the pharmacological group of Amrinone:",options:["Beta blocker","Calcium channel blocker","ACE inhibitor","Cardiotonics","Diuretic","Vasodilator","Cardiac glycoside","Antiarrhythmic","Antianginal","Antihypertensive"],answer:3},
+            {question:"Call the pharmacological group of Telenzepine:",options:["H2 blocker","PPI","Antacid","M-cholinoreceptor antagonist,peptic ulcer","Prokinetic","Antiemetic","Laxative","Antibiotic","Mucosal protectant","Antispasmodic"],answer:3},
+            {question:"Call the pharmacological group of Menadione:",options:["Anticoagulant","Antiplatelet","Thrombolytic","Blood coagulant(Vitamin K)","Antifibrinolytic","Heparin antagonist","Factor Xa inhibitor","Direct thrombin inhibitor","Hemostatic","NSAID"],answer:3},
+            {question:"Call the pharmacological group of Dinoprost:",options:["Oxytocin","Ergot alkaloid","Progesterone","Uterine stimulant(Prostaglandin)","Estrogen","GnRH agonist","Corticosteroid","Tocolytic","Androgen","Prolactin inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Levonorgestrel:",options:["Estrogen","Antiandrogen","Aromatase inhibitor","Progesterone analogue","SERM","GnRH agonist","Corticosteroid","Mineralocorticoid","Thyroid hormone","Bisphosphonate"],answer:3},
+            {question:"Call the pharmacological group of Celecoxib:",options:["Non-selective NSAID","Opioid","Salicylate","NSAID(Selective COX-2)","Corticosteroid","Acetaminophen","Local anesthetic","Muscle relaxant","Antihistamine","DMARD"],answer:3},
+            {question:"Call the pharmacological group of Sumatriptan:",options:["NSAID","Opioid","Beta blocker","Migraine(5-HT1 agonist)","Ergot alkaloid","CGRP antagonist","Antiepileptic","Antidepressant","Calcium channel blocker","Antihistamine"],answer:3},
+            {question:"Call the pharmacological group of Amitriptyline:",options:["SSRI","MAOI","SNRI","Tricyclic antidepressant(TCA)","Antipsychotic","Anxiolytic","Mood stabilizer","Sedative","Stimulant","Antiepileptic"],answer:3},
+            {question:"Call the pharmacological group of Nortriptyline:",options:["SSRI","MAOI","SNRI","Tricyclic antidepressant(TCA)","Antipsychotic","Anxiolytic","Mood stabilizer","Sedative","Stimulant","Antiepileptic"],answer:3},
+            {question:"Call the pharmacological group of Carbamazepine:",options:["Antipsychotic","Antidepressant","Anxiolytic","Anticonvulsant/Antiepileptic","Mood stabilizer","Trigeminal neuralgia agent","Sedative-hypnotic","Muscle relaxant","Sodium channel blocker","GABA agonist"],answer:3},
+            {question:"Call the pharmacological group of Cabergoline:",options:["Dopamine antagonist","Prolactin stimulator","GnRH agonist","Hyperprolactinemia(Dopamine agonist)","Somatostatin analogue","Growth hormone","ACTH analogue","TSH analogue","Oxytocin analogue","Vasopressin"],answer:3},
+            {question:"Call the pharmacological group of Amiodarone:",options:["Class I","Beta blocker(Class II)","Calcium channel blocker(Class IV)","Antiarrhythmic(Class III)","Digoxin","Adenosine","Lidocaine","Sotalol","Magnesium","Potassium channel blocker"],answer:3},
+            {question:"Call the pharmacological group of Primodal:",options:["Diuretic","Beta blocker","Calcium channel blocker","Antihypertensive","ACE inhibitor","ARB","Alpha blocker","Vasodilator","Cardiac glycoside","Antiarrhythmic"],answer:3},
+            {question:"Call the pharmacological group of Piperacillin:",options:["Cephalosporin","Carbapenem","Macrolide","Beta-lactamase inhibitor","Aminoglycoside","Fluoroquinolone","Tetracycline","Glycopeptide","Penicillin","Monobactam"],answer:3},
+            {question:"Call the pharmacological group of Amiloride:",options:["Loop diuretic","Thiazide diuretic","Aldosterone antagonist","Diuretic(Potassium-sparing)","Osmotic diuretic","Carbonic anhydrase inhibitor","ACE inhibitor","ARB","Beta blocker","SGLT2 inhibitor"],answer:3},
+            {question:"Call the pharmacological group of Gliclazide:",options:["DPP-4 inhibitor","Biguanide","Alpha-glucosidase inhibitor","Hypoglycemic(Sulfonylurea)","SGLT2 inhibitor","GLP-1 agonist","Thiazolidinedione","Insulin","Meglitinide","Amylin analogue"],answer:3},
+            {question:"Call the pharmacological group of Ranitidine:",options:["PPI","Antacid","Mucosal protectant","Gastric acid lowering agent(H2 blocker)","Prokinetic","Antiemetic","Laxative","Antidiarrheal","Antibiotic","Antispasmodic"],answer:3},
+            {question:"Call the pharmacological group of Imipramine:",options:["SSRI","MAOI","SNRI","Antidepressant(TCA)","Antipsychotic","Anxiolytic","Mood stabilizer","Sedative","Stimulant","Antiepileptic"],answer:3}
+        ];
+
+        // ============================================
+        // SHUFFLE & TEST LOGIC
+        // ============================================
+        
+        let currentQuestions = [];
+        let userAnswers = {};
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function initTest() {
+            const shuffledBank = shuffleArray([...questionBank]);
+            currentQuestions = shuffledBank.map(q => {
+                const pairs = q.options.map((opt, i) => ({ opt, i }));
+                shuffleArray(pairs);
+                return {
+                    question: q.question,
+                    options: pairs.map(p => p.opt),
+                    answer: pairs.findIndex(p => p.i === q.answer)
+                };
+            });
+            userAnswers = {};
+            renderTest();
+        }
+
+        function renderTest() {
+            document.getElementById('totalQuestionsDisplay').textContent = currentQuestions.length;
+            document.getElementById('modalTotal').textContent = currentQuestions.length;
+            
+            let html = '';
+            currentQuestions.forEach((q, i) => {
+                html += `<div class="question-card">`;
+                html += `<span class="question-number">Q${i+1}</span>`;
+                html += `<div class="question-text">${q.question}</div>`;
+                html += `<div class="options-grid">`;
+                q.options.forEach((opt, j) => {
+                    const isChecked = userAnswers[i] === j;
+                    html += `<div class="option-item ${isChecked ? 'selected' : ''}" onclick="document.getElementById('q${i}_${j}').checked = true; saveAnswer(${i}, ${j});">`;
+                    html += `<input type="radio" name="q${i}" value="${j}" id="q${i}_${j}" ${isChecked ? 'checked' : ''}>`;
+                    html += `<label for="q${i}_${j}"><span class="radio-custom"></span>${opt}</label>`;
+                    html += `</div>`;
+                });
+                html += `</div></div>`;
+            });
+            document.getElementById('testContainer').innerHTML = html;
+            updateProgress();
+        }
+
+        function saveAnswer(qIdx, optIdx) {
+            userAnswers[qIdx] = optIdx;
+            document.querySelectorAll(`.option-item`).forEach(el => el.classList.remove('selected'));
+            updateProgress();
+            renderTest();
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(userAnswers).length;
+            const total = currentQuestions.length;
+            const percent = total > 0 ? (answered / total) * 100 : 0;
+            
+            document.getElementById('answeredCount').textContent = answered;
+            document.getElementById('progressPercent').textContent = Math.round(percent) + '%';
+            document.getElementById('progressFill').style.width = percent + '%';
+        }
+
+        function submitTest() {
+            let score = 0;
+            let detailsHtml = '';
+            
+            currentQuestions.forEach((q, i) => {
+                const ua = userAnswers[i];
+                const isCorrect = (ua !== undefined && ua === q.answer);
+                if (isCorrect) score++;
+                
+                const statusClass = isCorrect ? 'correct-text' : (ua === undefined ? 'not-answered-text' : 'incorrect-text');
+                const userAnswerText = ua !== undefined ? q.options[ua] : 'Not answered';
+                
+                detailsHtml += `<div class="result-item">`;
+                detailsHtml += `<div class="result-question">${i+1}. ${q.question}</div>`;
+                detailsHtml += `<div class="result-answer">`;
+                detailsHtml += `<span class="${statusClass}">Your: ${userAnswerText}</span>`;
+                detailsHtml += `<span class="correct-text">Correct: ${q.options[q.answer]}</span>`;
+                detailsHtml += `</div></div>`;
+            });
+            
+            const total = currentQuestions.length;
+            const percent = ((score / total) * 100).toFixed(1);
+            
+            document.getElementById('modalScore').textContent = score;
+            document.getElementById('modalPercent').textContent = percent + '%';
+            document.getElementById('modalDetails').innerHTML = detailsHtml;
+            document.getElementById('resultModal').style.display = 'flex';
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            initTest();
+            document.getElementById('submitBtn').addEventListener('click', submitTest);
+            document.getElementById('closeModalBtn').addEventListener('click', () => {
+                document.getElementById('resultModal').style.display = 'none';
+            });
+            document.getElementById('newTestBtn').addEventListener('click', () => {
+                document.getElementById('resultModal').style.display = 'none';
+                initTest();
+            });
+            document.getElementById('resultModal').addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    document.getElementById('resultModal').style.display = 'none';
+                }
+            });
+        });
+
+        window.saveAnswer = saveAnswer;
+    </script>
+</body>
+</html>
